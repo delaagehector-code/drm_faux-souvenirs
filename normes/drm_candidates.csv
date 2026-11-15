@@ -1,0 +1,82 @@
+selected,critical_lure,assoc1,pct1,assoc2,pct2,assoc3,pct3,assoc4,pct4,assoc5,pct5,assoc6,pct6,cumul_pct,source,page_pdf
+1,gomme,effacer,32.6,crayon,30.3,papier,10.1,erreur,5.6,école,5.6,dessin,4.5,88.7,Ferrand & Alario (1998),33
+1,raisin,vin,32.6,sec,20.2,colère,7.8,fruit,6.7,vigne,5.6,jus,5.6,78.5,Ferrand & Alario (1998),45
+0,citron,jaune,25.8,acide,16.8,vert,12.3,pressé,9.0,jus,7.8,orange,6.7,78.4,Ferrand & Alario (1998),27
+1,couleur,bleu,26.0,rouge,18.0,vert,8.0,vive,8.0,noir,7.0,jaune,6.0,73.0,Ferrand (2001),16
+1,repos,sieste,17.0,sommeil,14.0,fatigue,13.0,dormir,11.0,calme,11.0,lit,7.0,73.0,Ferrand (2001),35
+0,serviette,bain,29.2,table,16.8,essuyer,7.8,toilette,7.8,plage,5.6,papier,4.5,71.7,Ferrand & Alario (1998),48
+1,nuage,pluie,27.0,ciel,20.2,blanc,10.1,fumée,4.5,gris,4.5,soleil,4.5,70.8,Ferrand & Alario (1998),39
+1,bougie,lumière,16.8,feu,13.5,flamme,12.3,cire,12.3,anniversaire,9.0,chandelle,4.5,68.4,Ferrand & Alario (1998),21
+0,clair,obscur,22.0,sombre,19.0,net,10.0,lune,6.0,lumière,6.0,limpide,5.0,68.0,Ferrand (2001),15
+1,coutume,us,21.0,tradition,18.0,rite,10.0,pays,7.0,culture,6.0,costume,6.0,68.0,Ferrand (2001),16
+0,rage,colère,36.0,haine,9.0,dent,7.0,chien,7.0,vaincre,5.0,renard,4.0,68.0,Ferrand (2001),34
+0,sommeil,dormir,36.0,rêve,9.0,lit,6.0,repos,6.0,profond,6.0,fatigue,5.0,68.0,Ferrand (2001),36
+1,porte,poignée,20.2,fenêtre,14.6,fermer,9.0,entrée,9.0,ouvrir,7.8,clé,5.6,66.2,Ferrand & Alario (1998),43
+0,matin,soir,30.0,soleil,14.0,réveil,8.0,tôt,5.0,bonheur,5.0,lever,4.0,66.0,Ferrand (2001),28
+1,écharpe,froid,25.8,hiver,19.1,chaud,5.6,foulard,5.6,bonnet,4.5,chaleur,4.5,65.1,Ferrand & Alario (1998),31
+1,désordre,ordre,16.0,chambre,15.0,bazar,9.0,bordel,9.0,ranger,8.0,chaos,8.0,65.0,Ferrand (2001),18
+1,justice,loi,21.0,droit,19.0,tribunal,7.0,balance,7.0,juge,5.0,égalité,5.0,64.0,Ferrand (2001),26
+0,manteau,froid,24.7,hiver,16.8,veste,7.8,long,4.5,chaud,4.5,fourrure,4.5,62.8,Ferrand & Alario (1998),38
+1,chaise,table,34.8,assis,7.8,fauteuil,5.6,pied,4.5,bois,4.5,paille,4.5,61.7,Ferrand & Alario (1998),25
+1,féroce,lion,28.0,méchant,10.0,bête,7.0,chien,6.0,agressif,5.0,dent,5.0,61.0,Ferrand (2001),22
+0,canapé,lit,22.5,salon,12.3,fauteuil,12.3,télévision,4.5,repos,4.5,confortable,4.5,60.6,Ferrand & Alario (1998),23
+0,bonnet,froid,14.6,bain,13.5,nuit,11.2,âne,7.8,hiver,7.8,laine,5.6,60.5,Ferrand & Alario (1998),21
+0,lune,nuit,18.0,soleil,16.8,ciel,7.8,étoile,7.8,miel,5.6,terre,4.5,60.5,Ferrand & Alario (1998),37
+1,fantasme,mère,19.0,inconscient,13.0,sexe,8.0,désir,8.0,sexuel,7.0,imagination,5.0,60.0,Ferrand (2001),22
+0,haine,amour,38.0,détester,6.0,rage,4.0,méchanceté,4.0,film,4.0,passion,4.0,60.0,Ferrand (2001),24
+1,harpe,musique,32.6,mélodie,7.8,jouer,5.6,instrument,4.5,doux,4.5,douceur,4.5,59.5,Ferrand & Alario (1998),34
+0,jambe,pied,21.3,bras,13.5,longue,9.0,bois,5.6,marche,5.6,mollet,4.5,59.5,Ferrand & Alario (1998),35
+0,tabouret,chaise,19.1,cuisine,11.2,table,9.0,assis,9.0,bois,6.7,piano,4.5,59.5,Ferrand & Alario (1998),49
+1,roue,voiture,23.6,rond,9.0,rouler,9.0,vélo,6.7,tourner,5.6,chariot,4.5,58.4,Ferrand & Alario (1998),46
+0,chaussure,pied,19.1,marcher,12.3,lacet,9.0,chaussette,6.7,cuir,6.7,talon,4.5,58.3,Ferrand & Alario (1998),26
+0,pistolet,arme,15.7,tuer,11.2,feu,9.0,balle,9.0,mort,6.7,tirer,5.6,57.2,Ferrand & Alario (1998),43
+0,diable,enfer,12.0,ange,10.0,rouge,10.0,démon,9.0,queue,8.0,fourche,8.0,57.0,Ferrand (2001),18
+0,cube,carré,18.0,rond,10.1,dé,9.0,jeu,7.8,glace,5.6,jouet,5.6,56.1,Ferrand & Alario (1998),30
+1,savon,laver,21.3,bulle,10.1,mousse,7.8,douche,7.8,propreté,4.5,eau,4.5,56.0,Ferrand & Alario (1998),47
+0,amer,acide,16.0,doux,11.0,aigre,8.0,citron,7.0,sucré,7.0,goût,5.0,54.0,Ferrand (2001),11
+1,sucre,café,14.6,sel,11.2,poudre,10.1,gâteau,9.0,thé,4.5,canne,4.5,53.9,Ferrand & Alario (1998),48
+0,éléphant,trompe,12.3,défense,10.1,gris,10.1,rose,10.1,gros,6.7,ivoire,4.5,53.8,Ferrand & Alario (1998),31
+0,botte,pluie,19.1,boue,7.8,cheval,6.7,paille,6.7,chaussure,6.7,caoutchouc,6.7,53.7,Ferrand & Alario (1998),21
+0,art,peinture,20.0,tableau,15.0,beau,5.0,plastique,5.0,dessin,4.0,sculpture,4.0,53.0,Ferrand (2001),12
+0,note,musique,24.0,bonne,7.0,vingt,6.0,do,6.0,examen,6.0,résultat,4.0,53.0,Ferrand (2001),30
+0,gilet,sauvetage,18.0,bouton,14.6,vêtement,5.6,froid,5.6,pull,4.5,chaud,4.5,52.8,Ferrand & Alario (1998),33
+1,livre,lire,18.0,lecture,11.2,chevet,9.0,poche,5.6,histoire,4.5,ouvert,4.5,52.8,Ferrand & Alario (1998),37
+1,mort,vie,17.0,fin,9.0,décès,8.0,vivant,8.0,tombe,6.0,deuil,4.0,52.0,Ferrand (2001),29
+0,peine,tristesse,18.0,chagrin,8.0,douleur,8.0,souffrance,7.0,prison,6.0,mort,5.0,52.0,Ferrand (2001),32
+1,bouton,chemise,18.0,veste,9.0,pression,9.0,manchette,6.7,coudre,4.5,gilet,4.5,51.7,Ferrand & Alario (1998),21
+0,chemise,homme,11.2,col,10.1,bouton,10.1,cravate,7.8,pantalon,6.7,vêtement,5.6,51.5,Ferrand & Alario (1998),26
+0,chaos,désordre,15.0,néant,10.0,noir,8.0,rien,8.0,vide,6.0,fin,4.0,51.0,Ferrand (2001),15
+1,ail,oignon,22.5,haleine,6.7,cuisine,6.7,pique,5.6,odeur,4.5,vampire,4.5,50.5,Ferrand & Alario (1998),17
+0,vélo,roue,19.1,pédale,10.1,moto,6.7,promenade,5.6,moteur,4.5,rouler,4.5,50.5,Ferrand & Alario (1998),51
+1,amour,haine,18.0,toujours,12.0,passion,7.0,bonheur,5.0,partage,4.0,humour,4.0,50.0,Ferrand (2001),12
+0,fantôme,blanc,16.0,château,11.0,esprit,7.0,drap,7.0,peur,5.0,opéra,4.0,50.0,Ferrand (2001),22
+0,soleil,chaleur,13.5,chaud,12.3,lune,9.0,été,5.6,lumière,4.5,mer,4.5,49.4,Ferrand & Alario (1998),48
+0,lumière,soleil,22.0,lampe,7.0,clair,6.0,ampoule,5.0,électricité,5.0,jour,4.0,49.0,Ferrand (2001),27
+0,café,noir,10.1,sucre,10.1,thé,9.0,chocolat,7.8,fort,5.6,lait,5.6,48.2,Ferrand & Alario (1998),23
+0,règle,mesure,21.3,droit,6.7,trait,6.7,école,4.5,dessin,4.5,grammaire,4.5,48.2,Ferrand & Alario (1998),45
+0,argent,monnaie,13.0,travail,9.0,or,8.0,billet,8.0,sous,6.0,gagner,4.0,48.0,Ferrand (2001),12
+0,religion,croyance,16.0,catholique,13.0,église,6.0,secte,4.0,foi,4.0,croire,4.0,47.0,Ferrand (2001),34
+1,commerce,magasin,15.0,argent,9.0,boutique,7.0,échange,5.0,petit,5.0,économie,5.0,46.0,Ferrand (2001),15
+0,méthode,travail,21.0,façon,6.0,technique,6.0,discours,5.0,astuce,4.0,manière,4.0,46.0,Ferrand (2001),29
+0,église,clocher,11.2,croix,9.0,religion,7.8,messe,6.7,prier,5.6,mariage,5.6,45.9,Ferrand & Alario (1998),31
+0,gloire,victoire,11.0,prestige,9.0,honneur,8.0,réussite,6.0,beauté,5.0,fortune,5.0,44.0,Ferrand (2001),24
+0,fenêtre,porte,15.7,cour,9.0,air,5.6,dehors,4.5,vitre,4.5,lumière,4.5,43.8,Ferrand & Alario (1998),32
+0,maladie,souffrance,9.0,santé,8.0,cancer,8.0,mort,7.0,lit,5.0,grave,5.0,42.0,Ferrand (2001),28
+0,renard,roux,13.5,malin,7.8,fourrure,6.7,poule,4.5,animal,4.5,forêt,4.5,41.5,Ferrand & Alario (1998),45
+0,profond,puits,11.0,trou,10.0,loin,7.0,mer,5.0,creux,4.0,piscine,4.0,41.0,Ferrand (2001),33
+0,chaîne,vélo,14.6,prison,5.6,attacher,5.6,télévision,5.6,or,4.5,fer,4.5,40.4,Ferrand & Alario (1998),25
+0,nez,bouche,10.1,narine,7.8,odeur,7.8,pied,5.6,figure,4.5,rhume,4.5,40.3,Ferrand & Alario (1998),39
+0,alcool,boire,14.0,vin,7.0,boisson,6.0,saoul,5.0,whisky,4.0,fête,4.0,40.0,Ferrand (2001),11
+0,effort,sueur,10.0,sport,9.0,physique,7.0,force,5.0,dur,5.0,courage,4.0,40.0,Ferrand (2001),19
+0,pitié,pauvre,10.0,compassion,8.0,sentiment,8.0,charité,6.0,peine,4.0,pardon,4.0,40.0,Ferrand (2001),33
+0,vertu,qualité,14.0,bien,7.0,valeur,6.0,vice,5.0,morale,4.0,femme,4.0,40.0,Ferrand (2001),38
+0,télévision,émission,10.1,radio,7.8,image,6.7,film,5.6,chaîne,4.5,regarder,4.5,39.2,Ferrand & Alario (1998),49
+0,voiture,rouler,11.2,roue,7.8,vitesse,6.7,essence,4.5,permis,4.5,auto,4.5,39.2,Ferrand & Alario (1998),51
+0,ambition,avenir,14.0,volonté,8.0,futur,5.0,carrière,4.0,réussir,4.0,pouvoir,4.0,39.0,Ferrand (2001),11
+0,douceur,tendresse,15.0,mère,6.0,agréable,5.0,peau,4.0,calme,4.0,coton,4.0,38.0,Ferrand (2001),19
+0,gentillesse,méchanceté,11.0,amabilité,6.0,bonté,6.0,douceur,6.0,agréable,5.0,sympathie,4.0,38.0,Ferrand (2001),24
+0,infini,univers,12.0,loin,7.0,espace,5.0,immense,5.0,grand,4.0,fini,4.0,37.0,Ferrand (2001),25
+0,veste,pantalon,10.1,vêtement,6.7,manteau,5.6,chaud,4.5,habit,4.5,costume,4.5,35.9,Ferrand & Alario (1998),51
+0,musique,son,10.0,classique,9.0,ambiance,4.0,piano,4.0,danse,4.0,chant,4.0,35.0,Ferrand (2001),30
+0,sécurité,ceinture,10.0,danger,5.0,agent,5.0,sûreté,5.0,protection,4.0,police,4.0,33.0,Ferrand (2001),35
+0,pays,état,6.0,plat,5.0,étranger,5.0,frontière,4.0,ville,4.0,nation,4.0,28.0,Ferrand (2001),32
