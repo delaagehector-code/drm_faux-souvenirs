@@ -80,6 +80,14 @@ func checkWord(word string) error {
 	return nil
 }
 
+// letterCount compte les lettres d'un mot comme Lexique383 : on compte les
+// caractères et non les octets (« comité » fait 6 lettres), et la ligature
+// « œ » compte pour deux lettres (« sœur », écrit « soeur » dans Lexique, en
+// fait 5).
+func letterCount(word string) int {
+	return utf8.RuneCountInString(word) + strings.Count(word, "œ")
+}
+
 // parseThemes lit le fichier des thèmes :
 // theme_id,critical_lure,assoc1,…,assoc6,source
 func parseThemes(data string) ([]theme, error) {
@@ -135,8 +143,7 @@ func parseNewWords(data string) ([]newWord, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s ligne %d : longueur %q n'est pas un entier", name, line, row[1])
 		}
-		// On compte les caractères, pas les octets : « henné » fait 5 caractères.
-		if n := utf8.RuneCountInString(row[0]); n != length {
+		if n := letterCount(row[0]); n != length {
 			return nil, fmt.Errorf("%s ligne %d : %q a %d lettres, %d annoncées", name, line, row[0], n, length)
 		}
 		freq, err := strconv.ParseFloat(row[2], 64)
@@ -183,7 +190,7 @@ func checkMaterials(themes []theme, newWords []newWord) error {
 				return err
 			}
 		}
-		lureLength[t.lure] = utf8.RuneCountInString(t.lure)
+		lureLength[t.lure] = letterCount(t.lure)
 	}
 
 	matched := map[string]bool{}
