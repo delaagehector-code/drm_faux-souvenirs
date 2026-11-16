@@ -48,13 +48,14 @@ func TestParseThemesRejectsBadRows(t *testing.T) {
 	}
 }
 
-func TestParseNewWordsCountsCharactersNotBytes(t *testing.T) {
-	words, err := parseNewWords("word,length,freq,matched_to\nhenné,5,1.15,harpe\n")
+// Les lettres accentuées comptent pour une lettre, la ligature « œ » pour deux.
+func TestParseNewWordsCountsLetters(t *testing.T) {
+	words, err := parseNewWords("word,length,freq,matched_to\ncomité,6,18.72,bougie\nsœur,5,184.99,livre\n")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(words) != 1 || words[0].length != 5 || words[0].matchedTo != "harpe" {
-		t.Errorf("mot mal lu : %+v", words)
+	if len(words) != 2 || words[0].length != 6 || words[1].word != "sœur" || words[1].length != 5 {
+		t.Errorf("mots mal lus : %+v", words)
 	}
 }
 

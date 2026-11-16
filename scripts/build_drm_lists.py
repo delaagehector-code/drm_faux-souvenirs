@@ -20,19 +20,27 @@ Règles, toutes fixes :
        - ce n'est pas une forme de base (lemme) dans Lexique383 : on écarte
          ainsi les formes fléchies (« suédoises », « mouillée », « lavé ») ;
        - c'est une forme du leurre (voir same_family) ;
-       - c'est une forme d'un associé déjà retenu dans le même thème.
+       - c'est une forme d'un associé déjà retenu dans le même thème ;
+       - elle figure dans EXCLUDED_ASSOCIATES (mots qui n'ont pas de sens
+         affichés seuls, ou qui rendent le piège trop évident).
      On prend alors la réponse suivante.
   3. Un thème est candidat s'il lui reste au moins N_ASSOC associés, si le
      dernier d'entre eux atteint PCT_MIN_LAST % des réponses (pour que les
      associés n° 2 à 6 soient de vrais associés, et pas des réponses données
      par une ou deux personnes), si son leurre est lui-même un mot courant, et
      si son entrée dans les normes n'a aucune anomalie d'extraction signalée.
-  4. Sélection : on classe les candidats par pourcentage cumulé décroissant des
-     N_ASSOC associés, puis on les retient un par un si le thème est compatible
-     avec ceux déjà retenus : aucun mot en commun (leurres compris), et aucun
-     associé qui soit le leurre d'un autre thème. On s'arrête à N_THEMES.
-  5. Deux thèmes sont écartés à la main, pour les raisons données dans
-     EXCLUDED_LURES. Ils sont remplacés par les thèmes suivants du classement.
+  4. Classement : les candidats sont classés par pourcentage cumulé décroissant
+     des N_ASSOC associés. Deux thèmes sont compatibles s'ils n'ont aucun mot
+     en commun (leurres compris, au sens de same_family) ; en particulier,
+     aucun associé n'est le leurre d'un autre thème.
+  5. Sélection : les N_THEMES thèmes retenus sont listés dans SELECTED_LURES.
+     Cette liste a été obtenue en parcourant le classement de haut en bas et
+     en retenant chaque thème compatible avec les précédents, puis en écartant
+     à la main quatre thèmes (raisons dans REJECTED_LURES), remplacés par les
+     suivants du classement. Elle est figée ici pour qu'une correction sur un
+     thème ne modifie pas les autres par ricochet. Le script vérifie que
+     chaque thème retenu remplit toujours les critères 1 à 4, et s'arrête avec
+     un message d'erreur sinon.
 
 Fréquence d'un mot : la plus grande valeur, sur ses entrées « lemme » dans
 Lexique383, de freqlemfilms2 et freqlemlivres (fréquence du lemme, par million).
@@ -42,7 +50,8 @@ Sorties :
   - normes/drm_candidates.csv : tous les candidats, classés, avec les
     pourcentages ; la colonne `selected` vaut 1 pour les N_THEMES retenus ;
   - stimuli/drm_lists.csv : les N_THEMES thèmes retenus, au format lu par le
-    programme de l'expérience (theme_id = rang dans le classement).
+    programme de l'expérience (theme_id = rang du thème, par pourcentage
+    cumulé décroissant, parmi les thèmes retenus).
 """
 
 import csv
@@ -65,10 +74,32 @@ N_THEMES = 24   # nombre de thèmes à retenir
 FREQ_MIN = 5.0  # fréquence minimale (occurrences par million) d'un mot « courant »
 PCT_MIN_LAST = 4.0  # pourcentage minimal du dernier associé retenu
 
-# Thèmes écartés à la main (décision du 16 novembre 2026), avec la raison.
-EXCLUDED_LURES = {
+# Les 24 thèmes retenus (liste arrêtée le 16 novembre 2026).
+SELECTED_LURES = [
+    "gomme", "raisin", "couleur", "repos", "nuage", "bougie", "porte", "écharpe",
+    "justice", "chaise", "féroce", "harpe", "roue", "savon", "sucre", "livre",
+    "mort", "bouton", "amour", "commerce", "méthode", "église", "gloire", "renard",
+]
+
+# Thèmes que le classement automatique retenait et qui ont été écartés à la
+# main (décisions du 16 novembre 2026), avec la raison.
+REJECTED_LURES = {
     "fantasme": "contenu sexuel (sexe, sexuel), gênant pour les participants",
     "ail": "liste faible : « persil » (10,1 %) est écarté car trop rare, restent « pique » et « vampire »",
+    "coutume": "plus que 5 associés une fois « us » écarté (voir EXCLUDED_ASSOCIATES)",
+    "désordre": "plus que 5 associés une fois « ordre » écarté (voir EXCLUDED_ASSOCIATES)",
+}
+
+# Associés écartés à la main (décision du 16 novembre 2026), avec la raison.
+# Clé : (leurre, associé). L'associé est remplacé par la réponse suivante des
+# normes, l'ordre par force étant conservé.
+EXCLUDED_ASSOCIATES = {
+    # fragment de l'expression « us et coutumes », sans sens affiché seul
+    ("coutume", "us"): "fragment de « us et coutumes »",
+    # fragment de l'expression « petit commerce »
+    ("commerce", "petit"): "fragment de « petit commerce »",
+    # le leurre est un dérivé de ce mot : le piège deviendrait trop évident
+    ("désordre", "ordre"): "le leurre en est dérivé",
 }
 
 SOURCE_LABEL = {"FA1998": "Ferrand & Alario (1998)", "F2001": "Ferrand (2001)"}
@@ -91,7 +122,9 @@ def same_family(a, b):
     rapport (table/tableau), ce qui est sans conséquence ici."""
     a, b = strip_accents(a), strip_accents(b)
     short, long_ = sorted((a, b), key=len)
-    if long_.startswith(short) and len(long_) - len(short) <= 3:
+    if len(long_) - len(short) > 3:  # trop différents en longueur (entrée/entreprise)
+        return False
+    if long_.startswith(short):
         return True
     common = 0
     while common < len(short) and short[common] == long_[common]:
@@ -136,6 +169,8 @@ def build_theme(stimulus, rows, freq):
         if not SIMPLE_WORD.fullmatch(word) or r["response_raw"][0].isupper():
             continue
         if freq.get(word, 0) < FREQ_MIN:
+            continue
+        if (lure, word) in EXCLUDED_ASSOCIATES:
             continue
         if same_family(word, lure) or any(same_family(word, a[0]) for a in assoc):
             continue
@@ -183,13 +218,21 @@ def main():
             themes.append(theme)
     themes.sort(key=lambda t: (-t["cumul"], t["lure"]))
 
+    # Sélection : les thèmes de SELECTED_LURES, dans l'ordre du classement.
+    # On vérifie qu'ils remplissent toujours les critères.
+    by_lure = {t["lure"]: t for t in themes}
+    if len(SELECTED_LURES) != N_THEMES or len(set(SELECTED_LURES)) != N_THEMES:
+        raise SystemExit(f"SELECTED_LURES doit contenir {N_THEMES} leurres différents")
+    for lure in SELECTED_LURES:
+        if lure not in by_lure:
+            raise SystemExit(f"Le thème « {lure} » ne remplit plus les critères (moins de "
+                             f"{N_ASSOC} associés valides, ou anomalie d'extraction)")
     selected = []
     for t in themes:
-        t["selected"] = 0
-        if t["lure"] in EXCLUDED_LURES:
-            continue
-        if len(selected) < N_THEMES and compatible(t, selected):
-            t["selected"] = 1
+        t["selected"] = int(t["lure"] in SELECTED_LURES)
+        if t["selected"]:
+            if not compatible(t, selected):
+                raise SystemExit(f"Le thème « {t['lure']} » partage un mot avec un autre thème retenu")
             selected.append(t)
 
     print(f"{len(entries)} mots tests ; {n_anomalies} écartés pour anomalie d'extraction ; "
@@ -220,7 +263,7 @@ def main():
     # classement qui restent compatibles avec la sélection et entre eux.
     pool = list(selected)
     for t in themes:
-        if t["lure"] in EXCLUDED_LURES:
+        if t["lure"] in REJECTED_LURES:
             continue
         if t["selected"] or compatible(t, pool):
             if not t["selected"]:
