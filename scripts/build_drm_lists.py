@@ -31,13 +31,18 @@ Règles, toutes fixes :
      N_ASSOC associés, puis on les retient un par un si le thème est compatible
      avec ceux déjà retenus : aucun mot en commun (leurres compris), et aucun
      associé qui soit le leurre d'un autre thème. On s'arrête à N_THEMES.
+  5. Deux thèmes sont écartés à la main, pour les raisons données dans
+     EXCLUDED_LURES. Ils sont remplacés par les thèmes suivants du classement.
 
 Fréquence d'un mot : la plus grande valeur, sur ses entrées « lemme » dans
 Lexique383, de freqlemfilms2 et freqlemlivres (fréquence du lemme, par million).
 
 Usage :  py scripts/build_drm_lists.py
-Sortie : normes/drm_candidates.csv (tous les candidats, classés ; la colonne
-         `selected` vaut 1 pour les N_THEMES retenus)
+Sorties :
+  - normes/drm_candidates.csv : tous les candidats, classés, avec les
+    pourcentages ; la colonne `selected` vaut 1 pour les N_THEMES retenus ;
+  - stimuli/drm_lists.csv : les N_THEMES thèmes retenus, au format lu par le
+    programme de l'expérience (theme_id = rang dans le classement).
 """
 
 import csv
@@ -53,11 +58,18 @@ NORMS = ROOT / "normes" / "association_norms.csv"
 LEXIQUE = ROOT / "sources" / "Lexique383.tsv"
 LEXIQUE_URL = "http://www.lexique.org/databases/Lexique383/Lexique383.tsv"
 OUT = ROOT / "normes" / "drm_candidates.csv"
+LISTS = ROOT / "stimuli" / "drm_lists.csv"
 
 N_ASSOC = 6     # nombre d'associés par thème
 N_THEMES = 24   # nombre de thèmes à retenir
 FREQ_MIN = 5.0  # fréquence minimale (occurrences par million) d'un mot « courant »
 PCT_MIN_LAST = 4.0  # pourcentage minimal du dernier associé retenu
+
+# Thèmes écartés à la main (décision du 16 novembre 2026), avec la raison.
+EXCLUDED_LURES = {
+    "fantasme": "contenu sexuel (sexe, sexuel), gênant pour les participants",
+    "ail": "liste faible : « persil » (10,1 %) est écarté car trop rare, restent « pique » et « vampire »",
+}
 
 SOURCE_LABEL = {"FA1998": "Ferrand & Alario (1998)", "F2001": "Ferrand (2001)"}
 SIMPLE_WORD = re.compile(r"[a-zàâäçéèêëîïôöùûü]+")
@@ -174,6 +186,8 @@ def main():
     selected = []
     for t in themes:
         t["selected"] = 0
+        if t["lure"] in EXCLUDED_LURES:
+            continue
         if len(selected) < N_THEMES and compatible(t, selected):
             t["selected"] = 1
             selected.append(t)
@@ -194,10 +208,20 @@ def main():
             w.writerow(row + [t["cumul"], SOURCE_LABEL[t["source"]], t["page_pdf"]])
     print(f"-> {OUT.relative_to(ROOT)}")
 
+    LISTS.parent.mkdir(exist_ok=True)
+    with open(LISTS, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["theme_id", "critical_lure"] + [f"assoc{i}" for i in range(1, N_ASSOC + 1)] + ["source"])
+        for theme_id, t in enumerate(selected, start=1):
+            w.writerow([theme_id, t["lure"]] + [word for word, _ in t["assoc"]] + [SOURCE_LABEL[t["source"]]])
+    print(f"-> {LISTS.relative_to(ROOT)}")
+
     # Affiche les thèmes retenus, puis les réserves : les thèmes suivants du
     # classement qui restent compatibles avec la sélection et entre eux.
     pool = list(selected)
     for t in themes:
+        if t["lure"] in EXCLUDED_LURES:
+            continue
         if t["selected"] or compatible(t, pool):
             if not t["selected"]:
                 pool.append(t)

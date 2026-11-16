@@ -22,7 +22,7 @@ selected,critical_lure,assoc1,pct1,assoc2,pct2,assoc3,pct3,assoc4,pct4,assoc5,pc
 0,canapé,lit,22.5,salon,12.3,fauteuil,12.3,télévision,4.5,repos,4.5,confortable,4.5,60.6,Ferrand & Alario (1998),23
 0,bonnet,froid,14.6,bain,13.5,nuit,11.2,âne,7.8,hiver,7.8,laine,5.6,60.5,Ferrand & Alario (1998),21
 0,lune,nuit,18.0,soleil,16.8,ciel,7.8,étoile,7.8,miel,5.6,terre,4.5,60.5,Ferrand & Alario (1998),37
-1,fantasme,mère,19.0,inconscient,13.0,sexe,8.0,désir,8.0,sexuel,7.0,imagination,5.0,60.0,Ferrand (2001),22
+0,fantasme,mère,19.0,inconscient,13.0,sexe,8.0,désir,8.0,sexuel,7.0,imagination,5.0,60.0,Ferrand (2001),22
 0,haine,amour,38.0,détester,6.0,rage,4.0,méchanceté,4.0,film,4.0,passion,4.0,60.0,Ferrand (2001),24
 1,harpe,musique,32.6,mélodie,7.8,jouer,5.6,instrument,4.5,doux,4.5,douceur,4.5,59.5,Ferrand & Alario (1998),34
 0,jambe,pied,21.3,bras,13.5,longue,9.0,bois,5.6,marche,5.6,mollet,4.5,59.5,Ferrand & Alario (1998),35
@@ -46,7 +46,7 @@ selected,critical_lure,assoc1,pct1,assoc2,pct2,assoc3,pct3,assoc4,pct4,assoc5,pc
 1,bouton,chemise,18.0,veste,9.0,pression,9.0,manchette,6.7,coudre,4.5,gilet,4.5,51.7,Ferrand & Alario (1998),21
 0,chemise,homme,11.2,col,10.1,bouton,10.1,cravate,7.8,pantalon,6.7,vêtement,5.6,51.5,Ferrand & Alario (1998),26
 0,chaos,désordre,15.0,néant,10.0,noir,8.0,rien,8.0,vide,6.0,fin,4.0,51.0,Ferrand (2001),15
-1,ail,oignon,22.5,haleine,6.7,cuisine,6.7,pique,5.6,odeur,4.5,vampire,4.5,50.5,Ferrand & Alario (1998),17
+0,ail,oignon,22.5,haleine,6.7,cuisine,6.7,pique,5.6,odeur,4.5,vampire,4.5,50.5,Ferrand & Alario (1998),17
 0,vélo,roue,19.1,pédale,10.1,moto,6.7,promenade,5.6,moteur,4.5,rouler,4.5,50.5,Ferrand & Alario (1998),51
 1,amour,haine,18.0,toujours,12.0,passion,7.0,bonheur,5.0,partage,4.0,humour,4.0,50.0,Ferrand (2001),12
 0,fantôme,blanc,16.0,château,11.0,esprit,7.0,drap,7.0,peur,5.0,opéra,4.0,50.0,Ferrand (2001),22
@@ -57,8 +57,8 @@ selected,critical_lure,assoc1,pct1,assoc2,pct2,assoc3,pct3,assoc4,pct4,assoc5,pc
 0,argent,monnaie,13.0,travail,9.0,or,8.0,billet,8.0,sous,6.0,gagner,4.0,48.0,Ferrand (2001),12
 0,religion,croyance,16.0,catholique,13.0,église,6.0,secte,4.0,foi,4.0,croire,4.0,47.0,Ferrand (2001),34
 1,commerce,magasin,15.0,argent,9.0,boutique,7.0,échange,5.0,petit,5.0,économie,5.0,46.0,Ferrand (2001),15
-0,méthode,travail,21.0,façon,6.0,technique,6.0,discours,5.0,astuce,4.0,manière,4.0,46.0,Ferrand (2001),29
-0,église,clocher,11.2,croix,9.0,religion,7.8,messe,6.7,prier,5.6,mariage,5.6,45.9,Ferrand & Alario (1998),31
+1,méthode,travail,21.0,façon,6.0,technique,6.0,discours,5.0,astuce,4.0,manière,4.0,46.0,Ferrand (2001),29
+1,église,clocher,11.2,croix,9.0,religion,7.8,messe,6.7,prier,5.6,mariage,5.6,45.9,Ferrand & Alario (1998),31
 0,gloire,victoire,11.0,prestige,9.0,honneur,8.0,réussite,6.0,beauté,5.0,fortune,5.0,44.0,Ferrand (2001),24
 0,fenêtre,porte,15.7,cour,9.0,air,5.6,dehors,4.5,vitre,4.5,lumière,4.5,43.8,Ferrand & Alario (1998),32
 0,maladie,souffrance,9.0,santé,8.0,cancer,8.0,mort,7.0,lit,5.0,grave,5.0,42.0,Ferrand (2001),28
