@@ -13,9 +13,9 @@ Usage :
 3. Description : proportion de « vu » par participant et par condition,
    figure avec moyennes et intervalles de confiance à 95 %.
 4. Tests : test t apparié sur les leurres, 6 contre 1 associé (test principal) ;
-   leurres contre mots nouveaux (test secondaire) ; d de Cohen pour données
-   appariées ; régression logistique mixte (participants et thèmes en effets
-   aléatoires) en complément.
+   leurres contre mots nouveaux (test secondaire), complété par le d′
+   (Hautus, 1995) ; d de Cohen pour données appariées ; régression logistique
+   mixte (participants et thèmes en effets aléatoires) en complément.
 """
 
 import argparse
@@ -94,6 +94,20 @@ def paired_test(a, b, label):
     print(f"{label}\n"
           f"  différence moyenne = {m:.3f}  IC 95 % [{low:.3f} ; {high:.3f}]\n"
           f"  t({len(diff) - 1}) = {t:.2f}   {p_text}   d de Cohen (dz) = {dz:.2f}")
+
+
+def d_prime(test):
+    """d′ par participant : z(P « vu » à un type de mot) − z(P « vu » aux mots nouveaux).
+
+    0 = le participant ne distingue pas ces mots des mots nouveaux. Correction
+    log-linéaire (Hautus, 1995) : P = (« vu » + 0,5) / (n + 1), pour éviter les
+    proportions de 0 ou 1, dont le z est infini.
+    """
+    t = test[["subject_id", "condition", "item_type", "old"]].copy()
+    pooled = t[t["item_type"] == "critical_lure"].assign(condition="leurres")  # 1 et 6 réunis
+    counts = pd.concat([t, pooled]).groupby(["subject_id", "condition"])["old"].agg(["sum", "count"])
+    z = pd.Series(stats.norm.ppf((counts["sum"] + 0.5) / (counts["count"] + 1)), index=counts.index).unstack()
+    return z.drop(columns="nouveau").sub(z["nouveau"], axis=0)
 
 
 def mixed_model(test):
@@ -200,6 +214,17 @@ def main():
     lures = (rates_kept["leurre_1"] + rates_kept["leurre_6"]) / 2
     paired_test(lures, rates_kept["nouveau"],
                 "Test secondaire : leurres (toutes conditions) contre mots nouveaux")
+
+    # d′ : discrimination par rapport aux mots nouveaux, sans la tendance à dire « vu ».
+    dp = d_prime(test_kept)
+    print("\nd′ par rapport aux mots nouveaux (0 = pas de différence) [IC 95 %] :")
+    for c in ["leurres", "leurre_1", "leurre_6", "etudie_1", "etudie_6"]:
+        m, low, high = mean_ci(dp[c])
+        print(f"  {c:<9} {m:.2f}  [{low:.2f} ; {high:.2f}]")
+    t, p = stats.ttest_1samp(dp["leurres"], 0)
+    p_text = "p < 0.0001" if p < 0.0001 else f"p = {p:.4f}"
+    print(f"  d′ des leurres contre 0 : t({len(dp) - 1}) = {t:.2f}   {p_text}   "
+          f"d de Cohen = {dp['leurres'].mean() / dp['leurres'].std(ddof=1):.2f}")
     print()
     mixed_model(test_kept)
 
