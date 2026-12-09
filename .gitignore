@@ -2,3 +2,10 @@ sources/
 *.exe
 __pycache__/
 .ipynb_checkpoints/
+
+# Données simulées : jamais mélangées avec les vraies (data/)
+analysis/simulation/
+analysis/figures_simulation/
+
+# Fichiers d'information de goxpyriment : contiennent nom d'utilisateur et d'ordinateur
+*-info.txt
