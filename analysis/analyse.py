@@ -129,7 +129,7 @@ def mixed_model(test):
 
 # ---------------------------------------------------------------- figure
 
-def plot(rates, path, simulation):
+def plot(rates, path):
     """Proportion de « vu » : une ligne grise par participant, moyenne et IC 95 % en noir."""
     x = {"leurre_1": 0, "leurre_6": 1, "etudie_1": 2.5, "etudie_6": 3.5, "nouveau": 5}
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -145,11 +145,42 @@ def plot(rates, path, simulation):
         ax.text(pos, -0.17, text, ha="center", transform=ax.get_xaxis_transform())
     ax.set_ylim(0, 1)
     ax.set_ylabel("Proportion de réponses « vu »")
-    if simulation:
-        ax.set_title("DONNÉES SIMULÉES")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     print(f"Figure enregistrée : {path.relative_to(ROOT)}")
+
+
+def plot_themes(test, path):
+    """Proportion de « vu » à chaque leurre, avec 1 associé (cercle vide) et 6 (cercle plein)."""
+    lures = test[test["item_type"] == "critical_lure"]
+    by_theme = lures.pivot_table(index="word", columns="n_assoc", values="old", aggfunc="mean")
+    by_theme = by_theme.sort_values("6")
+    y = np.arange(len(by_theme))
+    fig, ax = plt.subplots(figsize=(6, 7))
+    ax.hlines(y, by_theme["1"], by_theme["6"], color="0.75", lw=1)
+    ax.plot(by_theme["1"], y, "o", mfc="white", mec="black", label="1 associé étudié")
+    ax.plot(by_theme["6"], y, "o", color="black", label="6 associés étudiés")
+    ax.set_yticks(y, by_theme.index)
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("Proportion de réponses « vu » au leurre")
+    ax.legend(loc="lower right", frameon=False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    print(f"Figure enregistrée : {path.relative_to(ROOT)}")
+
+
+def reaction_times(test):
+    """Temps de réponse médian par participant, puis moyenne sur les participants."""
+    labels = {("studied", "old"): "mot étudié, « vu »",
+              ("critical_lure", "old"): "leurre, « vu » (faux souvenir)",
+              ("critical_lure", "new"): "leurre, « pas vu »",
+              ("new_unrelated", "new"): "mot nouveau, « pas vu »"}
+    t = test.assign(rt=test["rt_ms"].astype(float))
+    medians = t.groupby(["subject_id", "item_type", "response"])["rt"].median()
+    print("\nTemps de réponse (médiane par participant, moyenne des participants) :")
+    for (item_type, response), label in labels.items():
+        values = medians.xs((item_type, response), level=("item_type", "response"))
+        print(f"  {label:<32} {values.mean():5.0f} ms  ({len(values)} participants)")
 
 
 # ------------------------------------------------------------------ main
@@ -177,7 +208,7 @@ def main():
 
     # Réponses libres (« avez-vous remarqué quelque chose ? »)
     print("\nRéponses à « avez-vous remarqué quelque chose ? » :")
-    for _, r in data[data["word"] == "noticed"].iterrows():
+    for _, r in data[data["word"] == "noticed"].sort_values("subject_id").iterrows():
         print(f"  {r['subject_id']:>3} : {r['response']}")
 
     # Proportion de « vu » par participant et par condition.
@@ -205,7 +236,9 @@ def main():
     for c in CONDITIONS:
         m, low, high = mean_ci(rates_kept[c])
         print(f"  {c:<9} {m:.2f}  [{low:.2f} ; {high:.2f}]")
-    plot(rates_kept, figures / "proportion_vu.png", args.simulation)
+    plot(rates_kept, figures / "proportion_vu.png")
+    plot_themes(test_kept, figures / "leurres_par_theme.png")
+    reaction_times(test_kept)
 
     # 4. Tests
     print()

@@ -3,9 +3,9 @@ sources/
 __pycache__/
 .ipynb_checkpoints/
 
-# Données simulées : jamais mélangées avec les vraies (data/)
+# Données simulées : jamais mélangées avec les vraies (data/).
+# Seules leurs figures (analysis/figures_simulation/) sont versionnées.
 analysis/simulation/
-analysis/figures_simulation/
 
 # Fichiers d'information de goxpyriment : contiennent nom d'utilisateur et d'ordinateur
 *-info.txt
